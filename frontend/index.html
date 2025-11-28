@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Task Analyzer</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+<div class="container">
+    <h1>Smart Task Analyzer</h1>
+
+    <div class="layout">
+        <!-- Left Panel -->
+        <div class="panel left">
+            <h2>Task Input (JSON)</h2>
+            <textarea id="taskInput" rows="18">
+[
+  {
+    "title": "Complete ML assignment",
+    "due_date": "2025-12-01",
+    "importance": 9,
+    "estimated_hours": 3,
+    "dependencies": []
+  },
+  {
+    "title": "Prepare for interview",
+    "due_date": "2025-11-30",
+    "importance": 10,
+    "estimated_hours": 2,
+    "dependencies": []
+  },
+  {
+    "title": "Clean inbox",
+    "due_date": null,
+    "importance": 3,
+    "estimated_hours": 1,
+    "dependencies": []
+  }
+]
+            </textarea>
+
+            <div class="controls">
+                <label for="strategy">Sorting Strategy:</label>
+                <select id="strategy">
+                    <option value="default">Default (Score)</option>
+                    <option value="deadline">Deadline Driven (UI only)</option>
+                    <option value="fast">Fastest Wins (UI only)</option>
+                </select>
+
+                <button onclick="analyzeTasks()">Analyze</button>
+                <button onclick="suggestToday()">Suggest for Today</button>
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="panel right">
+            <h2>Results</h2>
+            <div id="results"></div>
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'script.js' %}"></script>
+</body>
+</html>
